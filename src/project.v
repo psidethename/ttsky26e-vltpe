@@ -49,7 +49,7 @@ module tt_um_psidethename_vltpe (
   // Architecture under test. The submission (main branch) uses 2.
   //   0 = flat PE, 1 = tree PE, 2 = VL-TPE, 3 = NULL (valid only, PPA reference)
   // The ppa-* comparison branches change only this line.
-  localparam integer ARCH = 2;
+  localparam integer ARCH = 0;
 
   // ---------------- reset synchroniser ----------------
   reg [1:0] rst_sync;
