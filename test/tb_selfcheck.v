@@ -100,7 +100,7 @@ module tb_selfcheck;
         @(negedge clk);
         if (n == 2) uio_in[3] = 1'b0;
         if (uio_oe !== 8'hF0 || uio_out[3:0] !== 4'h0 ||
-            uio_out[6:4] !== uo_out[7:5]) begin
+            {uio_out[6], uio_out[5], uio_out[4]} !== {uo_out[7], uo_out[5], uo_out[6]}) begin
           $display("FAIL %h: bad uio_oe/uio_out (%b %b)", x, uio_oe, uio_out);
           n_fail = n_fail + 1;
         end
