@@ -55,9 +55,18 @@ by one line (`localparam integer ARCH` in `src/project.v`):
 | `ppa-tree` | 1 | tree PE (4 x 8-bit leaves + group selector) |
 | `ppa-null` | 3 | wrapper reference (valid only), used to subtract the wrapper area |
 
-Results (area, cells, timing, utilisation, congestion) are added to
-[docs/architecture.md](docs/architecture.md) **only from completed workflow
-runs**.
+**Measured results:** [docs/ppa_results.md](docs/ppa_results.md). Every
+number in that file comes from a completed workflow run.
+
+* **Functional:** 11/11 cocotb tests pass on RTL and on the routed gate-level
+  netlist. The plain-Verilog self-check passes 1041/1041.
+* **Physical:** all builds route with 0 DRC, 0 LVS, 0 antenna and 0
+  congestion overflow. VL-TPE uses 20.6 % of the tile.
+* **Answer to the research question:** at 32 bits in this flow, the VL-TPE is
+  the largest design. Its cycle is limited by the completion detector, and a
+  tree encoder beats it on area, delay and average latency. It only beats the
+  ripple-chain flat baseline when more than about 85 % of inputs take the
+  fast path.
 
 ## Repository layout
 
